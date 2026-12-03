@@ -1,0 +1,35 @@
+{
+  "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
+  "name": "eyal-toolbox",
+  "description": "EyalPoly's personal Claude Code skills and plugins.",
+  "owner": {
+    "name": "EyalPoly",
+    "url": "https://github.com/EyalPoly"
+  },
+  "plugins": [
+    {
+      "name": "plan-walkthrough",
+      "source": "./plugins/plan-walkthrough",
+      "description": "Alongside every implementation plan, design spec or architecture proposal, produce a visual, engineer-oriented walkthrough page: pipeline and module diagrams, build order, decisions, risks and what is needed from you.",
+      "category": "productivity",
+      "tags": ["planning", "architecture", "diagrams"]
+    },
+    {
+      "name": "capturing-browser-traffic",
+      "source": {
+        "source": "url",
+        "url": "https://github.com/EyalPoly/capturing-browser-traffic.git"
+      },
+      "description": "Reverse-engineer undocumented HTTP APIs by recording a real browser flow to HAR, then extracting request and response shapes with secrets redacted. Needs Python and Playwright.",
+      "author": {
+        "name": "EyalPoly",
+        "url": "https://github.com/EyalPoly"
+      },
+      "homepage": "https://github.com/EyalPoly/capturing-browser-traffic",
+      "repository": "https://github.com/EyalPoly/capturing-browser-traffic",
+      "license": "MIT",
+      "category": "development",
+      "tags": ["http", "reverse-engineering", "playwright", "har"]
+    }
+  ]
+}
