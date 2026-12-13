@@ -1,7 +1,6 @@
 {
   "name": "plan-walkthrough",
   "displayName": "Plan Walkthrough",
-  "version": "1.0.0",
   "description": "Alongside every implementation plan, design spec or architecture proposal, produce a visual, engineer-oriented walkthrough page: pipeline and module diagrams, build order, decisions, risks and what is needed from you.",
   "author": {
     "name": "EyalPoly",

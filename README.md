@@ -39,12 +39,9 @@ Third-party marketplaces don't auto-update by default. Either turn auto-update o
 /plugin marketplace update eyal-toolbox
 ```
 
-Claude Code installs a new copy of a plugin only when its version changes:
+No plugin here sets a `version`, so each one's version is the commit SHA of the repo it comes from, and every pushed commit is a new version: no bump needed. `plan-walkthrough` follows this repo's commits; `capturing-browser-traffic` follows its own repo's default branch. `claude plugin validate` warns about the missing version; that is expected.
 
-- `plan-walkthrough` pins `"version"` in `plugins/plan-walkthrough/.claude-plugin/plugin.json`. Bump it (for example `1.0.0` to `1.1.0`) in the same commit as any change, or installed copies stay on the old version.
-- `capturing-browser-traffic` has no version anywhere, so its version is the commit SHA of its repo's default branch. Every pushed commit there is a new version.
-
-Don't set `version` both in a `plugin.json` and in its `marketplace.json` entry; `plugin.json` wins and the validator warns.
+If you ever add `version` to a `plugin.json`, installed copies update only when you bump it. Don't set it both there and in the `marketplace.json` entry; `plugin.json` wins and the validator warns.
 
 ## Work on it locally
 
@@ -54,7 +51,7 @@ On the machine where you edit these plugins, add the local folder instead of Git
 claude plugin marketplace add ~/claude-marketplace
 ```
 
-Plugins with a relative-path source then load in place from this folder: edits apply at the next session or `/reload-plugins`, with no version bump. A user can't register two marketplaces with the same name, so remove the GitHub one first (`claude plugin marketplace remove eyal-toolbox`; this also uninstalls its plugins).
+Plugins with a relative-path source then load in place from this folder: edits apply at the next session or `/reload-plugins`, with no extra step. A user can't register two marketplaces with the same name, so remove the GitHub one first (`claude plugin marketplace remove eyal-toolbox`; this also uninstalls its plugins).
 
 Validate after every change:
 
@@ -67,7 +64,7 @@ claude plugin validate ./plugins/plan-walkthrough
 
 A skill that lives in this repo:
 
-1. Create `plugins/<name>/.claude-plugin/plugin.json` with at least `name` (kebab-case, matching the folder), `description` and `version`.
+1. Create `plugins/<name>/.claude-plugin/plugin.json` with at least `name` (kebab-case, matching the folder) and `description`; leave `version` out so each commit counts as an update.
 2. Put the skill at `plugins/<name>/skills/<name>/SKILL.md`, with supporting files beside it.
 3. Add an entry to `.claude-plugin/marketplace.json`: `{ "name": "<name>", "source": "./plugins/<name>", "description": "…" }`. The entry `name` must equal the `plugin.json` name.
 4. Run `claude plugin validate .`, commit, push.
@@ -87,7 +84,7 @@ To rename or remove a plugin without breaking installs, add a top-level `"rename
 ```text
 .claude-plugin/marketplace.json          the catalog: marketplace name, owner, plugin entries
 plugins/plan-walkthrough/
-  .claude-plugin/plugin.json             manifest (name, version, description)
+  .claude-plugin/plugin.json             manifest (name, description)
   skills/plan-walkthrough/
     SKILL.md                             when to run and the steps
     references/page-skeleton.html        page template: tokens, classes, an example plan
